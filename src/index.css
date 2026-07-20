@@ -1,0 +1,107 @@
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cinzel:wght@400;500;600&family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;1,300&family=Cormorant+Garamond:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #8C2B45;
+  --color-secondary: #6D1F34;
+  --color-background: #F9EFEA;
+  --color-surface: #F9EFEA;
+  --color-accent: #D49A89;
+  --color-text: #2E121B;
+  --color-text-muted: #845362;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+.font-cinzel {
+  font-family: 'Cinzel', serif;
+}
+
+.font-greatvibes {
+  font-family: 'Great Vibes', cursive;
+}
+
+.font-montserrat {
+  font-family: 'Montserrat', sans-serif;
+}
+
+/* Initially locked state */
+html, body, #root {
+  width: 100%;
+  height: 100%;
+  background: #1A0B10;
+  overflow: hidden;
+  scroll-behavior: smooth;
+}
+
+/* Class to unlock scrolling after user enters */
+html.unlocked, html.unlocked body, html.unlocked #root {
+  height: auto !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  background: #F9EFEA;
+}
+
+/* Keyframes for premium ambient falling leaves */
+@keyframes float {
+  0% {
+    transform: translateY(-5%) rotate(0deg) translateX(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.3;
+  }
+  50% {
+    transform: translateY(50%) rotate(180deg) translateX(40px);
+    opacity: 0.25;
+  }
+  90% {
+    opacity: 0.15;
+  }
+  100% {
+    transform: translateY(105%) rotate(400deg) translateX(-20px);
+    opacity: 0;
+  }
+}
+
+@keyframes floatReverse {
+  0% {
+    transform: translateY(-5%) rotate(0deg) translateX(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.25;
+  }
+  50% {
+    transform: translateY(50%) rotate(-160deg) translateX(-50px);
+    opacity: 0.2;
+  }
+  90% {
+    opacity: 0.12;
+  }
+  100% {
+    transform: translateY(105%) rotate(-360deg) translateX(30px);
+    opacity: 0;
+  }
+}
+
+.animate-petal-slow {
+  animation: float 22s linear infinite;
+}
+
+.animate-petal-medium {
+  animation: floatReverse 16s linear infinite;
+}
+
+.animate-petal-fast {
+  animation: float 10s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+.font-cormorant {
+  font-family: 'Cormorant Garamond', serif;
+}
